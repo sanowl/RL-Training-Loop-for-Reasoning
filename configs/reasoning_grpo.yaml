@@ -1,0 +1,52 @@
+model:
+  model_name: Qwen/Qwen2.5-1.5B-Instruct
+  load_in_4bit: true
+  use_lora: true
+  lora_r: 16
+  lora_alpha: 32
+  lora_dropout: 0.05
+  gradient_checkpointing: true
+  torch_dtype: bfloat16
+  max_seq_length: 1024
+
+reward:
+  correctness_weight: 1.0
+  step_weight: 0.3
+  lambda_efficiency: 0.1
+  max_tokens: 256
+  min_length_threshold: 20
+  step_aggregation: mean
+
+trainer:
+  seed: 42
+  train_split: train
+  eval_split: test
+  max_train_samples: 256
+  max_eval_samples: 64
+  prompt_batch_size: 2
+  num_trajectories: 4
+  total_updates: 50
+  learning_rate: 1.0e-5
+  weight_decay: 0.0
+  adam_beta1: 0.9
+  adam_beta2: 0.95
+  grad_clip_norm: 1.0
+  kl_beta: 0.02
+  reward_epsilon: 1.0e-4
+  max_prompt_length: 512
+  log_every: 1
+  save_every: 25
+  output_dir: outputs/reasoning_grpo
+
+generation:
+  max_new_tokens: 192
+  temperature: 0.8
+  top_p: 0.95
+  do_sample: true
+
+evaluation:
+  batch_size: 4
+  max_new_tokens: 192
+  temperature: 0.0
+  top_p: 1.0
+  save_predictions: true
